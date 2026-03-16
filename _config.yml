@@ -1,0 +1,13 @@
+title: CLI Commands Cheatsheet
+description: OpenClaw, Claude Code, Ghostty 常用命令速查表
+author: didi
+url: ""
+baseurl: "/cli-commands"
+
+markdown: kramdown
+theme: minima
+
+exclude:
+  - Gemfile
+  - Gemfile.lock
+  - node_modules

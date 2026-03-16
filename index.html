@@ -1,0 +1,30 @@
+---
+layout: default
+title: CLI Commands Cheatsheet
+---
+
+{% for tool in site.data.commands %}
+<section class="tool-section" id="{{ tool[0] }}">
+  <h2>{{ tool[1].name }}</h2>
+  <p class="tool-desc">{{ tool[1].description }}</p>
+
+  {% if tool[1].categories.size == 0 %}
+  <p class="empty-notice">命令待补充...</p>
+  {% else %}
+    {% for category in tool[1].categories %}
+    <div class="category">
+      <h3>{{ category.name }}</h3>
+      <div class="commands-grid">
+        {% for item in category.commands %}
+        <div class="command-item" onclick="copyCommand(this)">
+          <code class="command">{{ item.cmd }}</code>
+          <span class="description">{{ item.desc }}</span>
+          <span class="copy-hint">点击复制</span>
+        </div>
+        {% endfor %}
+      </div>
+    </div>
+    {% endfor %}
+  {% endif %}
+</section>
+{% endfor %}
